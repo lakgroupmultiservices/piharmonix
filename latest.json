@@ -1,0 +1,72 @@
+{
+    "tag_name":  "v1.20",
+    "name":  "πHarmonix v1.20",
+    "published_at":  "2026-12-18T05:47:36Z",
+    "html_url":  "https://lakgroupmultiservices.github.io/piharmonix/",
+    "body":  "- Official v1.20 release with refreshed visuals, smoother animations, and CarPlay landscape optimization.\n- Improved playback reliability, casting transitions, animated artwork loading, and 20s share previews.\n- General stability fixes, native Android OS capability integration, and performance refinements across all devices.",
+    "assets":  [
+                   {
+                       "name":  "PiHarmonix-v1.20_arm64-v8a.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.20/PiHarmonix-v1.20_arm64-v8a.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:ee84ce624bb6001e9cc00567532019f779e25200851b2040a1678bcce63b8112",
+                       "size":  59549105
+                   },
+                   {
+                       "name":  "PiHarmonix-v1.20_armeabi-v7a.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.20/PiHarmonix-v1.20_armeabi-v7a.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:dc3b5f9e1f61eb2542ad23ab96239351998d107e6745715daef95fa29eda0a0b",
+                       "size":  52865157
+                   },
+                   {
+                       "name":  "PiHarmonix-v1.20.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.20/PiHarmonix-v1.20.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:44a700a1ab5ec0ec2c2296243bd840468f3f732f1d6d8ed162d8568a045007a4",
+                       "size":  100190983
+                   },
+                   {
+                       "name":  "PiHarmonix-v1.20_x86_64.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.20/PiHarmonix-v1.20_x86_64.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:339e622b05e9fcbd6cf169a6558c3f1f65453b72ab0b4ebec1fa5d3263867c45",
+                       "size":  62013599
+                   },
+                   {
+                       "name":  "PiHarmonixTV-v1.20_armeabi-v7a.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.20/PiHarmonixTV-v1.20_armeabi-v7a.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:5146c36c3a0ccbd25b461d7eaba2345fd088da3ae995a1a0c976919f0019dce7",
+                       "size":  25574665
+                   },
+                   {
+                       "name":  "PiHarmonixTV-v1.20_arm64-v8a.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.20/PiHarmonixTV-v1.20_arm64-v8a.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:32953a674f693b936ef577ffc9efededc8ad1720b510a2c03928788f0c7e9c0f",
+                       "size":  31436201
+                   },
+                   {
+                       "name":  "PiHarmonixTV-v1.20.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.20/PiHarmonixTV-v1.20.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:ea997652ccbca44afc7c94fd6f16c1fd61d1af6c546fb444c9d709657bc2655b",
+                       "size":  65886648
+                   },
+                   {
+                       "name":  "PiHarmonixTV-v1.20_x86_64.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.20/PiHarmonixTV-v1.20_x86_64.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:a67e0f44b355da8bc239a339c1d3604a655be12f286681bf191d3c5ae53f8e23",
+                       "size":  33509645
+                   },
+                   {
+                       "name":  "PiHarmonixWear-v1.20.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.20/PiHarmonixWear-v1.20.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:0c59395d4f2987ab51636b6cae61d099470418c1b7e330f666d7f31eaade28bd",
+                       "size":  5432844
+                   }
+               ]
+}

@@ -1,0 +1,72 @@
+{
+    "tag_name":  "v1.27",
+    "name":  "Pi Harmonix v1.27",
+    "published_at":  "2026-12-26T08:30:33Z",
+    "html_url":  "https://lakgroupmultiservices.github.io/piharmonix/",
+    "body":  "- Fixed minor bugs to improve your app experience.",
+    "assets":  [
+                   {
+                       "name":  "PiHarmonix-v1.27_arm64-v8a.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.27/PiHarmonix-v1.27_arm64-v8a.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:1a36435f36f59cece885d7ee3900e05296d597956d2c83652dfcd6b05ab581e5",
+                       "size":  59672465
+                   },
+                   {
+                       "name":  "PiHarmonix-v1.27_armeabi-v7a.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.27/PiHarmonix-v1.27_armeabi-v7a.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:f8fa2fe87aebf57cd43e467189e4d32cccd527fc228a5e43bbf39a5fc543a7d9",
+                       "size":  52988517
+                   },
+                   {
+                       "name":  "PiHarmonix-v1.27.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.27/PiHarmonix-v1.27.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:c6bbb7a5dbb27c18d6f717b7df831aea3bd66fb1a3a714300fd81e803de9b023",
+                       "size":  100314343
+                   },
+                   {
+                       "name":  "PiHarmonix-v1.27_x86_64.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.27/PiHarmonix-v1.27_x86_64.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:2319123e5c4a2daa3b44e893af9d364d719094a50a3ac62b359b68ed1d471695",
+                       "size":  62136959
+                   },
+                   {
+                       "name":  "PiHarmonixTV-v1.27_armeabi-v7a.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.27/PiHarmonixTV-v1.27_armeabi-v7a.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:4714bd6d1b9a813cfdc134035ce10779dbcc3293589a338a63be3d23869fc02d",
+                       "size":  48463194
+                   },
+                   {
+                       "name":  "PiHarmonixTV-v1.27_arm64-v8a.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.27/PiHarmonixTV-v1.27_arm64-v8a.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:0600c7d018c275ddea23bd9eb8e08f5ffc763ea9c9c51521c96fa4ba7d4ca291",
+                       "size":  54324730
+                   },
+                   {
+                       "name":  "PiHarmonixTV-v1.27.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.27/PiHarmonixTV-v1.27.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:a46eb6d6ebbf24ba1d668e7f439c56cd6ace753a61076220c0cfbf63b20e68f5",
+                       "size":  88775177
+                   },
+                   {
+                       "name":  "PiHarmonixTV-v1.27_x86_64.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.27/PiHarmonixTV-v1.27_x86_64.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:ac66a69e1a6ac5c50f94ca7669e63b5f4a2fd6ae813faa0168553b282a409e04",
+                       "size":  56398174
+                   },
+                   {
+                       "name":  "PiHarmonixWear-v1.27.apk",
+                       "browser_download_url":  "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.27/PiHarmonixWear-v1.27.apk",
+                       "state":  "uploaded",
+                       "digest":  "sha256:b7b80c068cc99b60249862712287afd53ae7349cc9b30eb8bc11687266e2730e",
+                       "size":  5433164
+                   }
+               ]
+}

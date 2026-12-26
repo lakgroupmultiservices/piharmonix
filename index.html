@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#060709">
+  <meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+  <title>Pi Harmonix — Your Music. Your Way.</title>
+  <meta name="description" content="Download Pi Harmonix 1.26 for Android Phone, Tablet, Android TV, and Wear OS. High-precision music streaming by LAK Multi Services.">
+  <!-- Unlisted distribution mode: search indexing disabled until public launch -->
+  <link rel="icon" type="image/svg+xml" href="./assets/piharmonix-icon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #060709;
+      --surface: #111318;
+      --surface-elevated: #171A21;
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --text: #F5F7FA;
+      --text-secondary: #A1AAB8;
+      --text-muted: #707A89;
+      --accent: #0A84FF;
+      --accent-soft: rgba(10, 132, 255, 0.14);
+      --teal: #34D399;
+      --radius-lg: 22px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      background:
+        radial-gradient(900px 420px at 50% -10%, rgba(10, 132, 255, 0.12), transparent 65%),
+        var(--bg);
+      line-height: 1.55;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .wrap {
+      width: min(1040px, 100%);
+      margin: 0 auto;
+      padding: clamp(24px, 4vw, 48px) clamp(18px, 4vw, 32px) 64px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: clamp(28px, 5vw, 52px);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 650;
+      font-size: 1.05rem;
+      letter-spacing: -0.015em;
+    }
+
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      display: block;
+    }
+
+    .version-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .version-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--teal);
+      flex: none;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto clamp(36px, 6vw, 56px);
+    }
+
+    .hero-emblem {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 20px;
+      border-radius: 22px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55);
+      display: block;
+    }
+
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.035em;
+      line-height: 1.08;
+    }
+
+    .hero .tagline {
+      margin: 0 0 14px;
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      color: var(--text-secondary);
+      font-weight: 450;
+    }
+
+    .hero .meta {
+      margin: 0 0 26px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.94rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      border: 1px solid transparent;
+      transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+      cursor: pointer;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: #FFFFFF;
+      color: #07080B;
+    }
+
+    .btn-primary:hover { background: #E9EEF7; }
+
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover { border-color: var(--border-strong); background: #1D212A; }
+
+    .section-label {
+      margin: 0 0 16px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .card.recommended {
+      border-color: rgba(10, 132, 255, 0.45);
+      box-shadow: 0 0 0 1px rgba(10, 132, 255, 0.18) inset;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 650;
+      letter-spacing: -0.02em;
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: #7CC0FF;
+      white-space: nowrap;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.89rem;
+      color: var(--text-secondary);
+    }
+
+    .card .btn { width: 100%; }
+
+    .file-meta {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    details {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+
+    summary {
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      font-weight: 550;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      font-size: 1rem;
+      color: var(--text-muted);
+      transition: transform 0.16s ease;
+    }
+
+    details[open] summary::after { content: "−"; }
+
+    .alt-list {
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .alt-list a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      font-size: 0.83rem;
+      transition: border-color 0.15s ease;
+    }
+
+    .alt-list a:hover { border-color: var(--border-strong); }
+
+    .alt-list span.size { color: var(--text-muted); font-size: 0.78rem; white-space: nowrap; }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 650;
+      letter-spacing: -0.015em;
+    }
+
+    .panel p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .notes-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .checksum-box {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: #0A0C10;
+      border: 1px solid var(--border);
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.76rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      white-space: pre;
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .support-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .support-links a {
+      padding: 7px 14px;
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      font-weight: 550;
+    }
+
+    .support-links a:hover { border-color: var(--border-strong); color: var(--text); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <img src="./assets/piharmonix-icon.svg" alt="Pi Harmonix emblem" width="34" height="34">
+        <span>Pi Harmonix</span>
+      </div>
+      <div class="version-chip">
+        <span class="version-dot" aria-hidden="true"></span>
+        <span>v1.26 · Stable</span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <img class="hero-emblem" src="./assets/piharmonix-icon.svg" alt="Pi Harmonix" width="82" height="82">
+      <h1>Pi Harmonix</h1>
+      <p class="tagline">Your Music. Your Way.</p>
+      <p class="meta">Latest Stable Release v1.26 (2026-12-25) · Signed by LAK Multi Services</p>
+      <div class="hero-actions">
+        <a id="primary-cta" class="btn btn-primary" href="https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.26/PiHarmonix-v1.26_arm64-v8a.apk">Download for Android (v1.26)</a>
+        <a class="btn btn-secondary" href="#downloads">All Devices</a>
+      </div>
+    </section>
+
+    <p id="downloads" class="section-label">Choose Your Device</p>
+    <section class="grid" aria-label="Downloads">
+      <article id="card-mobile" class="card">
+        <div class="card-head">
+          <h2>Phone, Foldable &amp; Tablet</h2>
+          <span class="badge">Android 8+</span>
+        </div>
+        <p>Full mobile experience with Google Cast, Bluetooth audio routing, EBU R128 Sound Check, Float32 Skip Silence, and bundled Wear OS installer.</p>
+        <a class="btn btn-primary" href="https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.26/PiHarmonix-v1.26_arm64-v8a.apk">Download APK (64-bit)</a>
+        <div class="file-meta">
+          <span>PiHarmonix-v1.26_arm64-v8a.apk</span>
+          <span>56.9 MB</span>
+        </div>
+        <details>
+          <summary>Other Android architectures</summary>
+          <ul class="alt-list">
+            <li><a href="https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.26/PiHarmonix-v1.26.apk"><span>Universal (all devices)</span><span class="size">95.7 MB</span></a></li>
+            <li><a href="https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.26/PiHarmonix-v1.26_armeabi-v7a.apk"><span>32-bit ARM (armeabi-v7a)</span><span class="size">50.5 MB</span></a></li>
+            <li><a href="https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.26/PiHarmonix-v1.26_x86_64.apk"><span>x86_64 (Chromebook / Emulator)</span><span class="size">59.3 MB</span></a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article id="card-tv" class="card">
+        <div class="card-head">
+          <h2>Android TV &amp; Google TV</h2>
+          <span class="badge">TV Leanback</span>
+        </div>
+        <p>Living-room player tailored for D-pad remotes with dark OLED artwork, synchronized lyrics, queue sidebar, and audio output switching.</p>
+        <a class="btn btn-primary" href="https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.26/PiHarmonixTV-v1.26_armeabi-v7a.apk">Download TV APK (Standard)</a>
+        <div class="file-meta">
+          <span>PiHarmonixTV-v1.26_armeabi-v7a.apk</span>
+          <span>46.2 MB</span>
+        </div>
+        <details>
+          <summary>Other TV architectures</summary>
+          <ul class="alt-list">
+            <li><a href="https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.26/PiHarmonixTV-v1.26_arm64-v8a.apk"><span>64-bit TV (arm64-v8a)</span><span class="size">51.8 MB</span></a></li>
+            <li><a href="https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.26/PiHarmonixTV-v1.26.apk"><span>Universal TV (all TVs)</span><span class="size">84.6 MB</span></a></li>
+            <li><a href="https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.26/PiHarmonixTV-v1.26_x86_64.apk"><span>x86_64 TV</span><span class="size">53.8 MB</span></a></li>
+          </ul>
+        </details>
+      </article>
+
+      <article id="card-wear" class="card">
+        <div class="card-head">
+          <h2>Wear OS Companion</h2>
+          <span class="badge">Wear OS 3+</span>
+        </div>
+        <p>Wrist playback controls, Ongoing Activity watch-face pill, crown volume, and Pixel Watch Double-Pinch pause/resume. Also bundled inside the Phone app.</p>
+        <a class="btn btn-secondary" href="https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.26/PiHarmonixWear-v1.26.apk">Download Standalone Watch APK</a>
+        <div class="file-meta">
+          <span>PiHarmonixWear-v1.26.apk</span>
+          <span>5.2 MB</span>
+        </div>
+        <details>
+          <summary>Recommended watch setup</summary>
+          <p style="margin-top:10px;font-size:0.83rem;color:var(--text-secondary);">Install the Phone app first, then open <strong>Settings → Wear OS Companion</strong> on your phone to install or update your watch directly with version matching.</p>
+        </details>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h3>Automatic In-App Updates</h3>
+      <p>Already have Pi Harmonix installed? Open <strong>Settings → Software Update</strong> on your phone, tablet, or Android TV anytime. Every update is verified over HTTPS against its exact SHA-256 checksum and LAK Multi Services signing certificate before installation.</p>
+    </section>
+
+    <section class="panel">
+      <h3>What's in v1.26</h3>
+      <ul class="notes-list">
+        <li>Fixed minor bugs to improve your app experience.</li>
+      </ul>
+      <details style="margin-top:16px;">
+        <summary>Verify SHA-256 checksums &amp; signing certificate</summary>
+        <div class="checksum-box">Signer Cert SHA-256 (LAK Multi Services):
+53312947adf07010ffa77636558d80ea1702e52ed183a3c95502b743cbe9bc02
+
+85cc610900419c8f37ce059089e4f9e0296e2d7f1184b2749284d330b2f32ba0  PiHarmonix-v1.26_arm64-v8a.apk
+1de81e145c90ddbb8192a6b0d17750f4a49ef2601ffd6512bf808ebfaee48ea1  PiHarmonix-v1.26_armeabi-v7a.apk
+a0c7f61f84077d51edc66c5c1a904cdc3507bad745c3191947b8a0534fcc57c4  PiHarmonix-v1.26.apk
+7bfd887f48bce026aa37ebe7ebe310af8740c24106216af5e14209d02a080213  PiHarmonix-v1.26_x86_64.apk
+1ae814440fe5dbbb656975fa6dd2a1a95f7985ef5824ae6629165fa218811b54  PiHarmonixTV-v1.26_armeabi-v7a.apk
+834c30cc51eabc7e146501d89a4c89dec3a58dea4dd26815512a3196e7609d96  PiHarmonixTV-v1.26_arm64-v8a.apk
+20fa699a3a764c1cad76acfba4949941fa2eeb23e1a61c9c08202cc0abfca0ac  PiHarmonixTV-v1.26.apk
+785a8cc81851f92b652043c4c715217196bdef8c2a77b88c55168ab068647a26  PiHarmonixTV-v1.26_x86_64.apk
+da89a789ef37013c8ef8a1f2346b008e8e95cdb31efd11f92017b6e1dc3bb7b5  PiHarmonixWear-v1.26.apk</div>
+      </details>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 LAK Multi Services · Pi Harmonix</span>
+      <div class="support-links">
+        <a href="https://www.paypal.com/donate/?business=lakgroup.multiservices1%40gmail.com&amp;currency_code=USD&amp;item_name=Support+%CF%80Harmonix" rel="noopener noreferrer" target="_blank">Support via PayPal</a>
+        <a href="https://wise.com/pay/business/lakmultiservices" rel="noopener noreferrer" target="_blank">Support via Wise</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const ua = navigator.userAgent || "";
+      const isTv = /\b(AFT[A-Z0-9]+|Android TV|GoogleTV|SMART-TV|SmartTV|BRAVIA|SHIELD|MIBOX|Chromecast)\b/i.test(ua);
+      const isAndroid = /Android/i.test(ua);
+      const cta = document.getElementById("primary-cta");
+      const mobileCard = document.getElementById("card-mobile");
+      const tvCard = document.getElementById("card-tv");
+      if (isTv) {
+        tvCard?.classList.add("recommended");
+        if (cta) {
+          cta.href = "https://github.com/lakgroupmultiservices/piharmonix/releases/download/v1.26/PiHarmonixTV-v1.26_armeabi-v7a.apk";
+          cta.textContent = "Download for Android TV (v1.26)";
+        }
+      } else if (isAndroid) {
+        mobileCard?.classList.add("recommended");
+      }
+    })();
+  </script>
+</body>
+</html>

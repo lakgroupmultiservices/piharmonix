@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pi Harmonix — 20s Preview</title>
+  <meta name="theme-color" content="#0B0D12">
+  <meta property="og:type" content="music.song">
+  <meta property="og:site_name" content="Pi Harmonix">
+  <meta property="og:title" content="Pi Harmonix — Listen to Music Your Way">
+  <meta property="og:description" content="20-second sneak peek. Download Pi Harmonix to hear the full track.">
+  <meta property="og:image" content="https://lakgroupmultiservices.github.io/piharmonix/assets/piharmonix-share-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Pi Harmonix — 20s Sneak Peek">
+  <meta name="twitter:description" content="Download Pi Harmonix to listen in full.">
+  <meta name="twitter:image" content="https://lakgroupmultiservices.github.io/piharmonix/assets/piharmonix-share-card.png">
+  <link rel="icon" type="image/svg+xml" href="../assets/piharmonix-icon.svg">
+  <style>
+    :root {
+      --bg: #0B0D12;
+      --surface: #141720;
+      --surface-high: #1C202B;
+      --outline: rgba(255, 255, 255, 0.09);
+      --text: #F5F7FA;
+      --muted: #9BA3B4;
+      --accent: #88D6CF;
+      --on-accent: #0B0D12;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      min-height: 100%;
+      background: radial-gradient(circle at 50% 0%, rgba(136, 214, 207, 0.14), transparent 56%), var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--surface);
+      border: 1px solid var(--outline);
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      overflow: hidden;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-left img {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+    }
+    .version-pill {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(136, 214, 207, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .art-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 20px;
+      overflow: hidden;
+      background: var(--surface-high);
+      border: 1px solid var(--outline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .art-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .art-fallback {
+      width: 88px;
+      height: 88px;
+      opacity: 0.9;
+    }
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(11, 13, 18, 0.88);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 12px;
+      animation: fadeIn 220ms ease-out;
+    }
+    .lock-overlay.visible { display: flex; }
+    .lock-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .lock-heading {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+    .lock-sub {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 260px;
+      line-height: 1.4;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .title {
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .artist {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .preview-box {
+      background: var(--surface-high);
+      border: 1px solid var(--outline);
+      border-radius: 18px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .preview-box.locked {
+      opacity: 0.55;
+      pointer-events: none;
+    }
+    .preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .play-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-weight: 700;
+      font-size: 16px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .play-btn:active { transform: scale(0.92); }
+    .play-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .preview-info { flex: 1; min-width: 0; }
+    .preview-label { font-size: 14px; font-weight: 600; }
+    .preview-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .timer { font-size: 13px; font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .bar-bg {
+      width: 100%;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 999px;
+      transition: width 80ms linear;
+    }
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cta-primary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 15px 18px;
+      border-radius: 16px;
+      border: none;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .cta-primary:active { transform: scale(0.97); }
+    .cta-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: var(--surface-high);
+      border: 1px solid var(--outline);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand">
+      <div class="brand-left">
+        <img src="../assets/piharmonix-icon.svg" alt="Pi Harmonix">
+        <span>Pi Harmonix</span>
+      </div>
+      <span class="version-pill" id="verPill">Latest</span>
+    </div>
+
+    <div class="art-wrap" id="artWrap">
+      <img class="art-fallback" src="../assets/piharmonix-icon.svg" alt="Pi Harmonix">
+      <div class="lock-overlay" id="lockOverlay">
+        <span class="lock-badge">20s Preview Complete</span>
+        <div class="lock-heading">Continue listening in Pi Harmonix</div>
+        <p class="lock-sub">Download Pi Harmonix to play the full track in lossless quality.</p>
+      </div>
+    </div>
+
+    <div class="meta">
+      <h1 class="title" id="trackTitle">Pi Harmonix</h1>
+      <p class="artist" id="trackArtist">Your Music. Your Way.</p>
+    </div>
+
+    <div class="preview-box" id="previewBox">
+      <div class="preview-row">
+        <button class="play-btn" id="playBtn" aria-label="Play 20 second sneak peek" disabled>▶</button>
+        <div class="preview-info">
+          <div class="preview-label" id="previewLabel">20s Sneak Peek</div>
+          <div class="preview-sub" id="previewSub">Preparing preview…</div>
+        </div>
+        <span class="timer" id="timer">20s</span>
+      </div>
+      <div class="bar-bg"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+
+    <div class="actions">
+      <a class="cta-primary" id="downloadBtn" href="../">Download Pi Harmonix</a>
+      <button class="cta-secondary" id="openAppBtn" type="button">Already installed? Open in Pi Harmonix</button>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const MAX_PREVIEW_SEC = 20;
+      const params = new URLSearchParams(window.location.search);
+      const videoId = (params.get("v") || "").trim();
+      const title = (params.get("t") || "Shared Track").trim();
+      const rawArtist = (params.get("a") || "Pi Harmonix").trim();
+      const artist = rawArtist
+        .replace(/^(?:Song|Video|Single|Album|Track|EP)\s*[•·,\-]\s*/i, "")
+        .trim() || "Pi Harmonix";
+
+      document.title = title + " — " + artist + " · Pi Harmonix";
+      document.getElementById("trackTitle").textContent = title;
+      document.getElementById("trackArtist").textContent = artist;
+
+      const openAppBtn = document.getElementById("openAppBtn");
+      const downloadBtn = document.getElementById("downloadBtn");
+      const verPill = document.getElementById("verPill");
+      const playBtn = document.getElementById("playBtn");
+      const previewBox = document.getElementById("previewBox");
+      const previewLabel = document.getElementById("previewLabel");
+      const previewSub = document.getElementById("previewSub");
+      const timerEl = document.getElementById("timer");
+      const barFill = document.getElementById("barFill");
+      const artWrap = document.getElementById("artWrap");
+      const lockOverlay = document.getElementById("lockOverlay");
+
+      var resolvedDownloadUrl = "https://lakgroupmultiservices.github.io/piharmonix/";
+      downloadBtn.href = resolvedDownloadUrl;
+
+      // Always display the latest published release version live from ../latest.json
+      // and route non-users straight to the official Pi Harmonix download portal.
+      fetch("../latest.json", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (rel) {
+          if (!rel) return;
+          if (rel.tag_name) {
+            verPill.textContent = rel.tag_name;
+            downloadBtn.textContent = "Download Pi Harmonix " + rel.tag_name;
+          }
+        })
+        .catch(function () {});
+
+      // Try opening installed Pi Harmonix; if not installed, redirect cleanly to the latest download
+      openAppBtn.addEventListener("click", function () {
+        if (!videoId) {
+          window.location.href = resolvedDownloadUrl;
+          return;
+        }
+        var launchedAt = Date.now();
+        window.location.href = "piharmonix://track/" + encodeURIComponent(videoId);
+        setTimeout(function () {
+          if (!document.hidden && Date.now() - launchedAt < 2200) {
+            window.location.href = resolvedDownloadUrl;
+          }
+        }, 1200);
+      });
+
+      var audio = null;
+      var stopTimer = null;
+      var rafId = null;
+      var startedAt = 0;
+      var previewConsumed = false;
+
+      function lockToDownload() {
+        if (stopTimer) { clearTimeout(stopTimer); stopTimer = null; }
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        if (audio) {
+          audio.pause();
+          try { audio.currentTime = 0; } catch (e) {}
+          audio.src = "";
+        }
+        previewConsumed = true;
+        playBtn.disabled = true;
+        playBtn.textContent = "🔒";
+        previewBox.classList.add("locked");
+        previewLabel.textContent = "Download Pi Harmonix to continue";
+        previewSub.textContent = "Full track available in the app";
+        timerEl.textContent = "0s";
+        barFill.style.width = "100%";
+        lockOverlay.classList.add("visible");
+      }
+
+      function pausePreview() {
+        if (stopTimer) { clearTimeout(stopTimer); stopTimer = null; }
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        if (audio) audio.pause();
+        playBtn.textContent = "▶";
+        previewLabel.textContent = "20s Sneak Peek";
+        previewSub.textContent = "Tap to resume preview";
+      }
+
+      function tick() {
+        if (!audio || audio.paused) return;
+        var elapsed = (performance.now() - startedAt) / 1000;
+        if (elapsed >= MAX_PREVIEW_SEC) {
+          lockToDownload();
+          return;
+        }
+        var rem = Math.ceil(MAX_PREVIEW_SEC - elapsed);
+        timerEl.textContent = rem + "s";
+        barFill.style.width = Math.min(100, (elapsed / MAX_PREVIEW_SEC) * 100) + "%";
+        rafId = requestAnimationFrame(tick);
+      }
+
+      // Immediately display the real track artwork from the shared videoId so the wrong cover never shows.
+      if (videoId && /^[A-Za-z0-9_-]{6,32}$/.test(videoId)) {
+        var ytImg = document.createElement("img");
+        ytImg.alt = title;
+        ytImg.src = "https://i.ytimg.com/vi/" + encodeURIComponent(videoId) + "/maxresdefault.jpg";
+        ytImg.onerror = function () {
+          if (ytImg.src.indexOf("maxresdefault") !== -1) {
+            ytImg.src = "https://i.ytimg.com/vi/" + encodeURIComponent(videoId) + "/hqdefault.jpg";
+          }
+        };
+        var fallbackEl = artWrap.querySelector(".art-fallback");
+        if (fallbackEl) fallbackEl.replaceWith(ytImg);
+      }
+
+      // Fetch non-downloadable 20-second audio sneak peek with strict title + artist verification
+      // so a mismatched song from the same artist (e.g. Calypso instead of 4 Kampé II) NEVER plays.
+      function foldText(s) {
+        return (s || "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .toLowerCase()
+          .replace(/\b(?:feat|ft|featuring|with|prod|official|video|audio|lyrics|lyric)\b\.?/g, " ")
+          .replace(/\bii\b/g, "2")
+          .replace(/\biii\b/g, "3")
+          .replace(/[^a-z0-9]+/g, " ")
+          .trim();
+      }
+      function tokensOf(s) {
+        return foldText(s).split(" ").filter(function (w) { return w.length > 0; });
+      }
+      function overlapScore(expectedTokens, actualTokens) {
+        if (!expectedTokens.length || !actualTokens.length) return 0;
+        var set = new Set(actualTokens);
+        var hits = 0;
+        for (var i = 0; i < expectedTokens.length; i++) {
+          if (set.has(expectedTokens[i])) hits++;
+        }
+        return hits / expectedTokens.length;
+      }
+      function cleanTerm(s) {
+        return (s || "").replace(/\s*[\(\[][^\)\]]*[\)\]]\s*/g, " ").replace(/\s+/g, " ").trim();
+      }
+      var expectedTitleTokens = tokensOf(cleanTerm(title));
+      var expectedArtistTokens = tokensOf(artist);
+      function scoreCandidate(cand) {
+        if (!cand || !cand.previewUrl) return -1;
+        var candTitleTokens = tokensOf(cleanTerm(cand.trackName || ""));
+        var candArtistTokens = tokensOf((cand.artistName || "") + " " + (cand.trackName || ""));
+        var tFwd = overlapScore(expectedTitleTokens, candTitleTokens);
+        var tRev = overlapScore(candTitleTokens, expectedTitleTokens);
+        var aScore = overlapScore(expectedArtistTokens, candArtistTokens);
+        // Require strong title match AND at least one artist token match
+        if (tFwd < 0.65 || aScore < 0.35) return -1;
+        return tFwd * 0.6 + tRev * 0.2 + aScore * 0.2;
+      }
+      function fetchCandidates(term) {
+        if (!term) return Promise.resolve([]);
+        return fetch("https://itunes.apple.com/search?media=music&entity=song&limit=15&term=" + encodeURIComponent(term))
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) { return (data && data.results) || []; })
+          .catch(function () { return []; });
+      }
+      var firstArtist = (artist.split(/[,&]/)[0] || artist).trim();
+      var queries = [
+        (title + " " + artist).trim(),
+        (cleanTerm(title) + " " + firstArtist).trim(),
+        (foldText(cleanTerm(title)) + " " + foldText(firstArtist)).trim()
+      ].filter(function (q, idx, arr) { return q && arr.indexOf(q) === idx; });
+
+      Promise.all(queries.map(fetchCandidates))
+        .then(function (batches) {
+          var best = null;
+          var bestScore = -1;
+          batches.forEach(function (list) {
+            list.forEach(function (cand) {
+              var s = scoreCandidate(cand);
+              if (s > bestScore) {
+                bestScore = s;
+                best = cand;
+              }
+            });
+          });
+          return best;
+        })
+        .then(function (hit) {
+          if (!hit) {
+            previewLabel.textContent = "Listen in Pi Harmonix";
+            previewSub.textContent = "Download the app to play this track";
+            return;
+          }
+          if (hit.artworkUrl100) {
+            var hiArt = hit.artworkUrl100.replace("100x100bb", "600x600bb");
+            artWrap.querySelectorAll("img").forEach(function (el) { el.remove(); });
+            var img = document.createElement("img");
+            img.src = hiArt;
+            img.alt = title;
+            artWrap.insertBefore(img, lockOverlay);
+          }
+          audio = new Audio(hit.previewUrl);
+          audio.preload = "metadata";
+          audio.setAttribute("controlsList", "nodownload noplaybackrate");
+          audio.addEventListener("ended", lockToDownload);
+          playBtn.disabled = false;
+          previewSub.textContent = "Tap to listen";
+
+          playBtn.addEventListener("click", function () {
+            if (!audio || previewConsumed) return;
+            if (!audio.paused) {
+              pausePreview();
+              return;
+            }
+            var remainingMs = Math.max(1000, (MAX_PREVIEW_SEC - (audio.currentTime || 0)) * 1000);
+            audio.play().then(function () {
+              startedAt = performance.now() - ((audio.currentTime || 0) * 1000);
+              playBtn.textContent = "■";
+              previewLabel.textContent = "Playing Sneak Peek";
+              previewSub.textContent = "Full track on Pi Harmonix";
+              stopTimer = setTimeout(lockToDownload, remainingMs);
+              tick();
+            }).catch(function () {
+              previewSub.textContent = "Download Pi Harmonix to play";
+            });
+          });
+        })
+        .catch(function () {
+          previewSub.textContent = "Download Pi Harmonix to play";
+        });
+    })();
+  </script>
+</body>
+</html>
